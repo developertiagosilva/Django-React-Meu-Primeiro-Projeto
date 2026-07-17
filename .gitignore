@@ -1,0 +1,28 @@
+# --- Python & Django ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+media/
+
+# --- Ambientes Virtuais ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Editores de Código (IDEs) ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Sistema Operacional ---
+.DS_Store
+Thumbs.db

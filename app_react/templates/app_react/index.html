@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Primeiro Django + React</title>
+    
+    <!-- 1. Carregando o React e o ReactDOM (motores do React) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- 2. Carregando o Babel (permite escrever código moderno JSX direto no navegador) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- 3. Estilização simples para deixar nosso app lindo -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0fdf4;
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 { color: #16a34a; margin-bottom: 16px; }
+        p { color: #4b5563; line-height: 1.6; margin-bottom: 24px; }
+        .btn {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #15803d; }
+    </style>
+</head>
+<body>
+
+    <!-- Esta div é a "âncora" onde o React vai renderizar todo o nosso sistema -->
+    <div id="root"></div>
+
+    <!-- O tipo text/babel avisa ao navegador para usar o Babel para ler este código JavaScript especial -->
+    <script type="text/babel">
+        
+        // --- PÁGINA 1: Home ---
+        function HomePage({ navegar }) {
+            return (
+                <div className="card">
+                    <h1>Bem-vindo! 🚀</h1>
+                    <p>Esta é a primeira página (Home). Ela está sendo renderizada inteiramente pelo React de dentro do Django!</p>
+                    <button className="btn" onClick={() => navegar('sobre')}>
+                        Ir para a página Sobre →
+                    </button>
+                </div>
+            );
+        }
+
+        // --- PÁGINA 2: Sobre ---
+        function SobrePage({ navegar }) {
+            return (
+                <div className="card">
+                    <h1>Página Sobre 💡</h1>
+                    <p>Você chegou na segunda página! Viu como a transição foi instantânea? O React não precisou recarregar o navegador.</p>
+                    <button className="btn" onClick={() => navegar('home')}>
+                        ← Voltar para a Home
+                    </button>
+                </div>
+            );
+        }
+
+        // --- COMPONENTE PRINCIPAL (Gerencia qual página exibir) ---
+        function App() {
+            // Criamos um 'estado' para saber qual tela exibir. Começamos na 'home'.
+            const [telaAtual, setTelaAtual] = React.useState('home');
+
+            return (
+                <div>
+                    {telaAtual === 'home' ? (
+                        <HomePage navegar={setTelaAtual} />
+                    ) : (
+                        <SobrePage navegar={setTelaAtual} />
+                    )}
+                </div>
+            );
+        }
+
+        // Renderiza o componente principal App dentro da div #root do nosso HTML
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+</body>
+</html>
